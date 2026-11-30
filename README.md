@@ -22,7 +22,7 @@ No hay un workflow propio en `.github/`, así que GitHub Pages construye con su 
 | `sobre-el-congreso.md` | Presentación, comités, circulares | `/sobre-el-congreso/` |
 | `inscripcion.md` | Asistir, presentar trabajos, propuestas artísticas y audiovisuales | `/inscripcion/` |
 | `programa.md` | Grilla del programa 2025 (una tabla HTML por día) | `/programa/` |
-| `english.html` | Página en inglés. HTML independiente: no usa layouts ni includes | `/english` |
+| `english.html` | Página en inglés. HTML independiente: no usa layouts, solo el include del anuncio | `/english` |
 | `actas/2023.html` | Redirección a las actas 2023 en Colibrí | `/actas/2023` |
 | `circulares/` | PDF de las circulares y del programa | `/circulares/…` |
 | `templates/` | Modelo para presentación de artículos (`.docx`, `.odt`) | `/templates/…` |
@@ -42,6 +42,7 @@ No hay un workflow propio en `.github/`, así que GitHub Pages construye con su 
 | `_includes/footer.html` | Créditos y scripts |
 | `_includes/head.html` | `<head>` de las páginas, incluye el script de Mailchimp |
 | `_includes/header.html` | Cabecera y banner de la portada |
+| `_includes/anuncio.html` | Ventana emergente que anuncia la próxima edición (portada y página en inglés) |
 
 ### Estilos
 
@@ -64,6 +65,10 @@ Algunas páginas suman estilos propios en un bloque `<style>` (por ejemplo, el c
 **Cambiar los logos de apoyos.** Reemplazar `images/apoyos/logos_organizan.png` o `images/apoyos/logos_apoyos.png` con el mismo nombre. Exportar a 2000 px de ancho como máximo: son imágenes para pantalla, no para imprenta.
 
 **Cerrar un formulario.** Cuando cierra una inscripción o convocatoria, reemplazar el enlace `<a href="…">texto</a>` por `<span class="enlace-cerrado">texto</span>` y agregar al lado `<span class="etiqueta-cerrado">Inscripciones cerradas</span>` (o el texto que corresponda). El texto queda en gris y deja de ser un enlace.
+
+**Anuncio de la próxima edición.** La ventana emergente de la portada y de `english.html` está en `_includes/anuncio.html`, con los textos en español y en inglés; la foto es `images/anuncio_caicu_2027.jpg` y los estilos están al final de `assets/css/main.css`. Aparece una sola vez por visitante: al cerrarla, el navegador lo recuerda. Para apagarla, poner `mostrar_anuncio: false` en `_config.yml`. Para anunciar otra cosa, cambiar los textos y también el valor de `data-clave`, así la ven quienes cerraron la anterior.
+
+Los verdes y grises del anuncio (variables `--anuncio_*` en `main.css`) son una **paleta provisoria**, armada a partir de una sola foto (el pizarrón con las fechas de 2027) solo para este anuncio. No son la paleta del CAICU ni la de la edición 2027: cuando exista la identidad gráfica de la edición, hay que reemplazarlos por los colores oficiales.
 
 **Agregar un ítem al menú.** Editar `_includes/menu.html`. No afecta a `english.html` ni a las páginas de `2023/`, que tienen su propio menú.
 

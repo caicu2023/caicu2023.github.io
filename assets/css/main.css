@@ -4426,3 +4426,218 @@ body.landing #main {
 	vertical-align: middle;
 	white-space: nowrap;
 }
+
+/* Colores del anuncio de la próxima edición (ver _includes/anuncio.html).
+
+   PALETA PROVISORIA. No es la paleta del CAICU ni la de la edición 2027: es una propuesta
+   armada a partir de una sola foto (el pizarrón con las fechas de 2027), solo para este anuncio.
+   Se tomó el verde lima del logo del pizarrón, se derivaron verdes más oscuros del mismo tono
+   que se van hacia el musgo de los adoquines, y se sumaron los grises azulados de la calle.
+   Cuando exista la identidad gráfica de la edición, reemplazar estos colores por los oficiales.
+
+   Contraste sobre --blanco_caicu: musgo 4.9:1, profundo 7.7:1, pizarra 12.6:1 y adoquín 5.7:1
+   sirven para texto; lima (1.6:1), tinta, hoja y niebla solo para fondos y detalles. */
+.anuncio {
+	--anuncio_lima: #6fdc73;
+	--anuncio_lima_tinta: #e6fbe1;
+	--anuncio_verde_hoja: #4baa56;
+	--anuncio_verde_musgo: #2d7b44;
+	--anuncio_verde_profundo: #1c5b35;
+	--anuncio_verde_pizarra: #0d3721;
+	--anuncio_gris_adoquin: #576574;
+	--anuncio_gris_niebla: #d2d8df;
+}
+
+/* Anuncio de la próxima edición: ventana emergente (ver _includes/anuncio.html) */
+.anuncio {
+	align-items: center;
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	padding: 1.25em;
+	position: fixed;
+	z-index: 20000;
+}
+
+.anuncio[hidden] {
+	display: none;
+}
+
+html.anuncio-abierto {
+	overflow: hidden;
+}
+
+.anuncio__fondo {
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+	background: rgba(245, 241, 233, 0.78);
+	inset: 0;
+	position: absolute;
+}
+
+.anuncio__caja {
+	animation: anuncio-aparecer 0.35s ease-out;
+	background: var(--blanco_caicu);
+	border-radius: 10px;
+	box-shadow: 0 2px 6px rgba(13, 55, 33, 0.08), 0 24px 60px rgba(13, 55, 33, 0.28);
+	display: flex;
+	max-width: 780px;
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+}
+
+.anuncio__caja:focus {
+	outline: none;
+}
+
+.anuncio__foto {
+	display: block;
+	flex: 0 0 44%;
+	height: auto;
+	object-fit: cover;
+	object-position: 12% 85%;
+	width: 44%;
+}
+
+.anuncio__texto {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 2.6em 2.4em 2.4em 2.4em;
+}
+
+.anuncio__antetitulo {
+	align-items: center;
+	color: var(--anuncio_verde_musgo);
+	display: flex;
+	font-size: 0.72em;
+	font-weight: 700;
+	gap: 0.8em;
+	letter-spacing: 0.14em;
+	margin: 0 0 0.8em 0;
+	text-transform: uppercase;
+}
+
+.anuncio__antetitulo::before {
+	background: var(--anuncio_lima);
+	border-radius: 2px;
+	content: "";
+	display: block;
+	flex: 0 0 auto;
+	height: 4px;
+	width: 1.8em;
+}
+
+.anuncio__titulo {
+	color: var(--anuncio_verde_pizarra);
+	font-size: 1em;
+	line-height: 1.45;
+	margin: 0 0 0.8em 0;
+}
+
+.anuncio__fecha {
+	color: var(--anuncio_verde_profundo);
+	font-size: 1.85em;
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 0 0 0.8em 0;
+}
+
+/* trazo de resaltador lima debajo de la fecha, como una marca de tiza */
+.anuncio__fecha span {
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	background-image: linear-gradient(transparent 56%, rgba(111, 220, 115, 0.6) 56%, rgba(111, 220, 115, 0.6) 90%, transparent 90%);
+	margin: 0 -0.12em;
+	padding: 0 0.12em;
+}
+
+.anuncio__boton {
+	align-self: flex-start;
+	background: var(--anuncio_lima);
+	border: 0 !important;
+	border-radius: 6px;
+	box-shadow: inset 0 -3px 0 rgba(13, 55, 33, 0.18);
+	color: var(--anuncio_verde_pizarra) !important;
+	display: inline-block;
+	font-size: 0.9em;
+	font-weight: 700;
+	line-height: 1;
+	padding: 0.85em 1.4em;
+	transition: background 0.2s, color 0.2s;
+}
+
+.anuncio__boton:hover {
+	background: var(--anuncio_verde_profundo);
+	color: var(--blanco_caicu) !important;
+}
+
+.anuncio__cerrar {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: none;
+	color: var(--anuncio_gris_adoquin);
+	cursor: pointer;
+	font: inherit;
+	font-size: 1.7em;
+	height: 1.5em;
+	line-height: 1;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+	position: absolute;
+	right: 0.35em;
+	top: 0.3em;
+	width: 1.5em;
+}
+
+.anuncio__cerrar:hover {
+	color: var(--anuncio_verde_profundo);
+}
+
+.anuncio__boton:focus-visible,
+.anuncio__cerrar:focus-visible {
+	outline: 2px solid var(--anuncio_verde_musgo);
+	outline-offset: 3px;
+}
+
+@keyframes anuncio-aparecer {
+	from { opacity: 0; transform: translateY(16px); }
+	to { opacity: 1; transform: none; }
+}
+
+@media screen and (max-width: 600px) {
+	.anuncio__caja {
+		flex-direction: column;
+		max-height: 92vh;
+		overflow-y: auto;
+	}
+
+	.anuncio__foto {
+		flex-basis: auto;
+		height: 230px;
+		object-position: 10% 82%;
+		width: 100%;
+	}
+
+	.anuncio__texto {
+		padding: 1.6em 1.5em 1.7em 1.5em;
+	}
+
+	.anuncio__cerrar {
+		background: rgba(250, 249, 245, 0.92);
+		font-size: 1.4em;
+		right: 0.5em;
+		top: 0.5em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.anuncio__caja {
+		animation: none;
+	}
+}

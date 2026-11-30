@@ -1,0 +1,78 @@
+{% comment %}
+  Ventana emergente que anuncia la próxima edición (CAICU 2027).
+  Se muestra en la portada y en la página en inglés, una sola vez por visitante:
+  al cerrarla queda guardado en el navegador (localStorage, clave en data-clave).
+
+  Uso:      {% include anuncio.html %}  o  {% include anuncio.html idioma="en" %}
+  Apagarla: mostrar_anuncio: false en _config.yml
+  Para un anuncio nuevo, cambiar también data-clave, así lo ven quienes cerraron el anterior.
+  Estilos: bloque "Anuncio de la próxima edición" al final de assets/css/main.css.
+{% endcomment %}
+{% if site.mostrar_anuncio %}
+{% if include.idioma == "en" %}
+  {% assign t_antetitulo = "Next edition" %}
+  {% assign t_titulo = "3rd Interdisciplinary Academic Conference on Uruguayan Carnival" %}
+  {% assign t_fecha = "October 18-22,&nbsp;2027" %}
+  {% assign t_boton = "Join the mailing list" %}
+  {% assign t_cerrar = "Close" %}
+  {% assign t_alt = "Chalkboard on a cobblestone street with the CAICU logo and the dates 18/10 to 22/10, 2027" %}
+{% else %}
+  {% assign t_antetitulo = "Próxima edición" %}
+  {% assign t_titulo = "3er Congreso Académico Interdisciplinario sobre Carnaval Uruguayo" %}
+  {% assign t_fecha = "18 al 22 de octubre de&nbsp;2027" %}
+  {% assign t_boton = "Recibir novedades" %}
+  {% assign t_cerrar = "Cerrar" %}
+  {% assign t_alt = "Pizarrón en una calle empedrada con el logo del CAICU y las fechas del 18/10 al 22/10 de 2027" %}
+{% endif %}
+<div class="anuncio" id="anuncio" data-clave="caicu2027-anuncio-visto" hidden>
+	<div class="anuncio__fondo" data-cerrar></div>
+	<div class="anuncio__caja" role="dialog" aria-modal="true" aria-labelledby="anuncio-titulo" aria-describedby="anuncio-fecha" tabindex="-1">
+		<img class="anuncio__foto" src="/images/anuncio_caicu_2027.jpg" width="900" height="900" alt="{{ t_alt }}">
+		<div class="anuncio__texto">
+			<p class="anuncio__antetitulo">{{ t_antetitulo }}</p>
+			<p class="anuncio__titulo" id="anuncio-titulo">{{ t_titulo }}</p>
+			<p class="anuncio__fecha" id="anuncio-fecha"><span>{{ t_fecha }}</span></p>
+			<a class="anuncio__boton" href="https://caicu.us21.list-manage.com/subscribe?u=3d3fbd188499d9bec7a7d6fea&amp;id=c812a08d9b" target="_blank" rel="noopener noreferrer" data-cerrar>{{ t_boton }}</a>
+		</div>
+		<button type="button" class="anuncio__cerrar" data-cerrar aria-label="{{ t_cerrar }}">&times;</button>
+	</div>
+</div>
+<script>
+	(function () {
+		var anuncio = document.getElementById('anuncio');
+		if (!anuncio) return;
+		var clave = anuncio.getAttribute('data-clave');
+		try { if (localStorage.getItem(clave)) return; } catch (e) {}
+
+		var caja = anuncio.querySelector('.anuncio__caja');
+		var raiz = document.documentElement;
+
+		function cerrar() {
+			anuncio.hidden = true;
+			raiz.classList.remove('anuncio-abierto');
+			document.removeEventListener('keydown', teclado);
+			try { localStorage.setItem(clave, '1'); } catch (e) {}
+		}
+
+		// Esc cierra; Tab no sale de la ventana mientras está abierta
+		function teclado(e) {
+			if (e.key === 'Escape' || e.key === 'Esc') { cerrar(); return; }
+			if (e.key !== 'Tab') return;
+			var focos = caja.querySelectorAll('a[href], button');
+			var primero = focos[0], ultimo = focos[focos.length - 1];
+			var actual = document.activeElement;
+			if (!caja.contains(actual)) { e.preventDefault(); primero.focus(); }
+			else if (e.shiftKey && (actual === primero || actual === caja)) { e.preventDefault(); ultimo.focus(); }
+			else if (!e.shiftKey && actual === ultimo) { e.preventDefault(); primero.focus(); }
+		}
+
+		var cierres = anuncio.querySelectorAll('[data-cerrar]');
+		for (var i = 0; i < cierres.length; i++) cierres[i].addEventListener('click', cerrar);
+
+		anuncio.hidden = false;
+		raiz.classList.add('anuncio-abierto');
+		document.addEventListener('keydown', teclado);
+		caja.focus();
+	})();
+</script>
+{% endif %}
