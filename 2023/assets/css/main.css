@@ -3252,12 +3252,12 @@ body.landing #page-wrapper {
 /* Banner */
 
 #banner {
-	background-attachment: scroll, fixed;
+	background-attachment: fixed;
 	background-color: var(--rojo_caicu);
-	background-image: url("2023/images/"), url("/2023/images/banner_caicu.png");
-	background-position: top left, center center;
-	background-repeat: repeat, no-repeat;
-	background-size: auto, cover;
+	background-image: url("/2023/images/banner_caicu.png");
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: cover;
 	color: var(--blanco_caicu);
 	padding: 20em 0 38em 0;
 	min-height: 100%;
@@ -4301,5 +4301,5 @@ body.landing #main {
 
 /* english banner */
 #banner.englishBanner {
-	background-image: url("2023/images/"), url("/2023/images/banner_caicu_eng.png");
+	background-image: url("/2023/images/banner_caicu_eng.png");
 }
