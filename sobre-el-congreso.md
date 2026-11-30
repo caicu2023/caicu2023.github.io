@@ -37,7 +37,7 @@ Te invitamos a conocer algunos de los posibles enfoques que el CAICU propone en 
 </header>
 
 <div class="box">
- <span id="organizadores" class="image featured"><img src="images/banner.png" alt="" /></span>
+ <span id="organizadores" class="image featured"></span>
  <h3 class="header-organizadores">Organizadores</h3>
  <h4 class="header-organizadores"> Dirección académica</h4>
  <ul class="alt">
@@ -70,7 +70,7 @@ Te invitamos a conocer algunos de los posibles enfoques que el CAICU propone en 
 </div>
 
 <div class="box">
- <span id="circulares" class="image featured"><img src="images/banner.png" alt="" /></span>
+ <span id="circulares" class="image featured"></span>
  <h3 class="header-colaboradores">Circulares</h3>
  <ul class="alt">
   <li>
@@ -86,7 +86,7 @@ Te invitamos a conocer algunos de los posibles enfoques que el CAICU propone en 
     <a href="/circulares/4ta_Circular_CAICU_2025.pdf" target="_blank" rel="noopener noreferrer">4ta Circular - Junio 2025</a>
   </li>
   <li>
-    <a href="/circulares/5ta_Circular_CAICU_2025.pdf" target="_blank" rel="noopener noreferrer">5ta Circular - Septiembre 2025</a>
+    <a href="/circulares/5ta_circular_CAICU_2025.pdf" target="_blank" rel="noopener noreferrer">5ta Circular - Septiembre 2025</a>
   </li>
  </ul>
 </div>

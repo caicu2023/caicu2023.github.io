@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Sobre el Congreso
+title: Inscripción
 ---
 <!-- define style of <header id="header"> to --azul-caicu -->
 <style>
@@ -15,7 +15,7 @@ title: Sobre el Congreso
   <h2>Participar del CAICU</h2>
   </header>
  <div class="box">
-  <span id="asistir" class="image featured"><img src="images/banner.png" alt="" /></span>
+  <span id="asistir" class="image featured"></span>
   <h3>Asistir</h3>
   <p>La participación en el CAICU es abierta y gratuita. Las actividades se realizarán en modalidad híbrida, presencialmente en la Facultad de Información y Comunicación de la Universidad de la República, y en forma virtual para las actividades que lo permitan.
   <br>
@@ -29,7 +29,7 @@ title: Sobre el Congreso
   </p>
  </div>
  <div class="box">
-  <span id="presentar-un-trabajo" class="image featured"><img src="images/banner.png" alt="" /></span>
+  <span id="presentar-un-trabajo" class="image featured"></span>
   <h3>Presentación de trabajos</h3>
    <p>
     La conferencia está dirigida a investigadorxs con diferentes grados de avance en su formación académica de todos los servicios de la Udelar y otras instituciones educativas, y a personas interesadas en reflexionar acerca del carnaval uruguayo.
