@@ -4,73 +4,141 @@ Código del sitio [www.caicu.uy](https://www.caicu.uy), del Congreso Académico 
 
 Es un sitio estático hecho con [Jekyll](https://jekyllrb.com/) y publicado con GitHub Pages desde la rama **`gh-pages`**. El diseño parte de la plantilla [Alpha](https://html5up.net/alpha) de HTML5 UP, adaptada a la identidad del CAICU.
 
+## Ediciones y archivo
+
+- La raíz del sitio tiene siempre la **edición vigente** (hoy, la de 2025).
+- Las ediciones anteriores quedan como **copias estáticas** en una carpeta con el año (`2023/`). No dependen de nada de la raíz y no se editan.
+- Cuando la edición nueva está lista para salir, la vigente se archiva con un comando: ver [Archivar una edición](#archivar-una-edición).
+
 ## Publicar un cambio
 
 1. Editar los archivos (ver [Dónde está cada cosa](#dónde-está-cada-cosa)).
-2. Probar en local (recomendado, ver [Ver el sitio en local](#ver-el-sitio-en-local)).
+2. Probarlo en local (ver [Ver el sitio en local](#ver-el-sitio-en-local)) y revisar que no haya enlaces rotos:
+
+   ```bash
+   bundle exec jekyll build
+   python3 scripts/revisar-enlaces.py _site
+   ```
+
 3. Hacer commit y push a `gh-pages`. GitHub Pages reconstruye el sitio en uno o dos minutos; el estado se ve en la pestaña *Actions* del repositorio (`pages build and deployment`).
 
-No hay un workflow propio en `.github/`, así que GitHub Pages construye con su Jekyll estándar (gema `github-pages`, Jekyll 3.x) y no con la versión del `Gemfile` (Jekyll 4.3). Hoy el sitio no usa nada que cambie entre ambas, pero hay que tenerlo en cuenta antes de agregar plugins.
+El `Gemfile` usa la gema `github-pages`, la misma versión de Jekyll y de plugins con la que GitHub publica el sitio: lo que se ve en local es lo que se publica.
 
 ## Dónde está cada cosa
 
-### Páginas
+### Páginas de la edición vigente
 
 | Archivo | Contenido | URL |
 | --- | --- | --- |
 | `index.md` | Portada: aviso destacado, presentación, fechas, sede y mapa, logos | `/` |
 | `sobre-el-congreso.md` | Presentación, comités, circulares | `/sobre-el-congreso/` |
 | `inscripcion.md` | Asistir, presentar trabajos, propuestas artísticas y audiovisuales | `/inscripcion/` |
-| `programa.md` | Grilla del programa 2025 (una tabla HTML por día) | `/programa/` |
-| `english.html` | Página en inglés. HTML independiente: no usa layouts, solo el include del anuncio | `/english` |
-| `actas/2023.html` | Redirección a las actas 2023 en Colibrí | `/actas/2023` |
-| `circulares/` | PDF de las circulares y del programa | `/circulares/…` |
-| `templates/` | Modelo para presentación de artículos (`.docx`, `.odt`) | `/templates/…` |
-| `images/` | Logo, banner y logos de apoyos | `/images/…` |
-| `2023/` | Copia congelada del sitio de la primera edición | `/2023/` |
+| `programa.md` | Grilla del programa (una tabla HTML por día) | `/programa/` |
+| `english.html` | Página en inglés. Tiene su propio HTML (no usa los layouts), pero usa el anuncio y los datos de `_config.yml` | `/english.html` |
+
+### Direcciones permanentes
+
+| Carpeta | Contenido |
+| --- | --- |
+| `circulares/` | PDF de las circulares y de los programas de todas las ediciones |
+| `templates/` | Modelo para presentación de artículos (`.docx`, `.odt`) |
+| `actas/` | Redirecciones a las actas publicadas (por ejemplo, las de 2023 en Colibrí) |
+| `2023/` | Archivo de la primera edición |
+
+Estas direcciones se compartieron en correos, PDF y redes, y las páginas archivadas las enlazan: **no se mueven ni se renombran**. Los archivos nuevos se suman con un nombre que incluya el año.
 
 ### Plantillas compartidas
 
 | Archivo | Contenido |
 | --- | --- |
-| `_config.yml` | Título, descripción, URL y correo del sitio |
-| `_layouts/default.html` | Portada con banner (lo usa `index.md`) |
+| `_config.yml` | Título y descripción de la edición, correo, redes, anuncio sí o no, archivos que no se publican |
+| `_layouts/default.html` | Portada: banner, contenido, suscripción y pie (lo usa `index.md`) |
 | `_layouts/page.html` | Páginas internas (lo usan las demás páginas `.md`) |
-| `_layouts/2023.html` | Portada archivada de 2023 (lo usa `2023/index.md`) |
+| `_includes/head.html` | `<head>`: título, datos para buscadores y para la vista previa al compartir, estilos, Mailchimp |
+| `_includes/header.html` | Cabecera con logo y menú (la usan los dos layouts) |
 | `_includes/menu.html` | Menú de navegación |
 | `_includes/cta.html` | Suscripción a Mailchimp, correo de contacto y redes (solo en la portada) |
-| `_includes/footer.html` | Créditos y scripts |
-| `_includes/head.html` | `<head>` de las páginas, incluye el script de Mailchimp |
-| `_includes/header.html` | Cabecera y banner de la portada |
+| `_includes/footer.html` | Créditos |
+| `_includes/scripts.html` | Scripts de la plantilla (menú desplegable y menú móvil) |
 | `_includes/anuncio.html` | Ventana emergente que anuncia la próxima edición (portada y página en inglés) |
 
 ### Estilos
 
-La hoja de estilos en uso es **`assets/css/main.css`**, editada a mano. Las reglas propias del CAICU están al final, desde el comentario `/* Style defined for CAICU */`: paleta de colores (variables `--*_caicu` en `:root`), banner, tablas del programa, etc.
+- **`assets/css/caicu.css`**: todos los estilos propios del CAICU (paleta de colores en `:root`, tablas del programa, enlaces cerrados, anuncio). **Los cambios de estilo van acá.**
+- `assets/css/main.css`: la plantilla Alpha. Tiene algunos ajustes viejos del CAICU (colores con las variables de `caicu.css`, la imagen del banner en `#banner`), pero no se le suman cambios nuevos.
+- Los nombres de las variables de color (`--azul_caicu`, `--verde_caicu`...) vienen de la paleta de 2023; hoy todos son tonos de bordó.
+- La tipografía Montserrat se carga de dos fuentes al principio de `main.css` y las dos hacen falta: sacar cualquiera cambia el ancho del texto (el comentario ahí explica por qué).
+- Algunas páginas suman estilos propios en un bloque `<style>` (por ejemplo, el color de la cabecera en `sobre-el-congreso.md` e `inscripcion.md`).
 
-La carpeta `_sass/` es el código fuente original de la plantilla y **no se compila**: editarla no cambia nada en el sitio.
+### Imágenes
 
-Algunas páginas suman estilos propios en un bloque `<style>` (por ejemplo, el color de la cabecera en `sobre-el-congreso.md` e `inscripcion.md`).
+- `images/`: las imágenes de la edición vigente. De los logos de apoyos hay dos versiones: el original en alta resolución y una copia más liviana terminada en `_web`, que es la que usa la página.
+- `images/archivo/`: versiones de diseño del CAICU guardadas como archivo.
+- `images/compartir_caicu_2025.png`: la imagen que aparece al compartir un enlace del sitio (1200 px de ancho).
+- `2023/images/`: el archivo completo de imágenes de la primera edición.
+
+Ninguna de estas imágenes se borra, aunque hoy no la use ninguna página.
+
+### Scripts
+
+| Archivo | Para qué |
+| --- | --- |
+| `scripts/revisar-enlaces.py` | Revisa que existan todos los enlaces e imágenes internos del sitio construido |
+| `scripts/archivar-edicion.py` | Archiva la edición vigente en una carpeta con el año |
+
+No se publican en el sitio.
+
+## Enlaces internos
+
+Para que la edición se pueda archivar sin romper nada, los enlaces siguen tres reglas:
+
+- **Páginas e imágenes de la edición vigente:** con `relative_url`, por ejemplo `{{ '/programa/' | relative_url }}`. Vale también para `english.html` y para las páginas `.md`.
+- **Direcciones permanentes** (`/circulares/`, `/templates/`, `/actas/`, `/2023/`): escritas tal cual, sin `relative_url`.
+- **En el CSS:** rutas relativas al archivo CSS, por ejemplo `url("../../images/banner_caicu_2025.png")`.
 
 ## Tareas frecuentes
 
 **Agregar una circular.** Copiar el PDF a `circulares/` y agregar un `<li>` en la sección `circulares` de `sobre-el-congreso.md`. GitHub Pages distingue mayúsculas de minúsculas: el enlace tiene que coincidir exactamente con el nombre del archivo.
 
-**Cambiar fechas, enlace de inscripción o textos de la portada.** Editar `index.md`. Las fechas, el enlace al formulario y la sede se repiten en `inscripcion.md`, `programa.md`, `english.html` y `_config.yml` (`subdescription`): revisar todos.
+**Cambiar fechas, enlace de inscripción o textos de la portada.** Editar `index.md`. Las fechas, el enlace al formulario y la sede se repiten en `inscripcion.md`, `programa.md`, `english.html` y `_config.yml` (`description` y `subdescription`, que también forman la descripción al compartir enlaces): revisar todos.
 
 **Actualizar los comités.** Editar `sobre-el-congreso.md` y su versión en inglés en `english.html`.
 
 **Actualizar el programa.** Editar `programa.md`. Cada día es un `<div class="dia-block">` con una tabla; cada actividad es una fila con una celda `hora-cell` (hora) y una `actividad-cell` (descripción), y las filas `tema-header` marcan el eje temático. Reemplazar también el PDF `circulares/Programa_CAICU_AAAA.pdf`.
 
-**Cambiar los logos de apoyos.** Reemplazar `images/apoyos/logos_organizan.png` o `images/apoyos/logos_apoyos.png` con el mismo nombre. Exportar a 2000 px de ancho como máximo: son imágenes para pantalla, no para imprenta.
+**Cambiar los logos de apoyos.** Reemplazar el original (`images/apoyos/logos_organizan.png` o `images/apoyos/logos_apoyos.png`) y también su copia `_web`: la misma imagen exportada en PNG a unos 2000 px de ancho, con la misma proporción que el original.
 
 **Cerrar un formulario.** Cuando cierra una inscripción o convocatoria, reemplazar el enlace `<a href="…">texto</a>` por `<span class="enlace-cerrado">texto</span>` y agregar al lado `<span class="etiqueta-cerrado">Inscripciones cerradas</span>` (o el texto que corresponda). El texto queda en gris y deja de ser un enlace.
 
-**Anuncio de la próxima edición.** La ventana emergente de la portada y de `english.html` está en `_includes/anuncio.html`, con los textos en español y en inglés; la foto es `images/anuncio_caicu_2027.jpg` y los estilos están al final de `assets/css/main.css`. Aparece una sola vez por visitante: al cerrarla, el navegador lo recuerda. Para apagarla, poner `mostrar_anuncio: false` en `_config.yml`. Para anunciar otra cosa, cambiar los textos y también el valor de `data-clave`, así la ven quienes cerraron la anterior.
+**Anuncio de la próxima edición.** La ventana emergente de la portada y de `english.html` está en `_includes/anuncio.html`, con los textos en español y en inglés; la foto es `images/anuncio_caicu_2027.jpg` y los estilos están al final de `assets/css/caicu.css`. Aparece una sola vez por visitante: al cerrarla, el navegador lo recuerda. Para apagarla, poner `mostrar_anuncio: false` en `_config.yml`. Para anunciar otra cosa, cambiar los textos y también el valor de `data-clave`, así la ven quienes cerraron la anterior.
 
-Los verdes y grises del anuncio (variables `--anuncio_*` en `main.css`) son una **paleta provisoria**, armada a partir de una sola foto (el pizarrón con las fechas de 2027) solo para este anuncio. No son la paleta del CAICU ni la de la edición 2027: cuando exista la identidad gráfica de la edición, hay que reemplazarlos por los colores oficiales.
+Los verdes y grises del anuncio (variables `--anuncio_*` en `caicu.css`) son una **paleta provisoria**, armada a partir de una sola foto (el pizarrón con las fechas de 2027) solo para este anuncio. No son la paleta del CAICU ni la de la edición 2027: cuando exista la identidad gráfica de la edición, hay que reemplazarlos por los colores oficiales.
 
-**Agregar un ítem al menú.** Editar `_includes/menu.html`. No afecta a `english.html` ni a las páginas de `2023/`, que tienen su propio menú.
+**Agregar un ítem al menú.** Editar `_includes/menu.html`, siguiendo las reglas de [Enlaces internos](#enlaces-internos). No afecta a `english.html` ni a las páginas archivadas, que tienen su propio menú.
+
+## Archivar una edición
+
+Se hace una vez por edición, cuando la nueva está lista para salir. Por ejemplo, para archivar 2025 al lanzar 2027:
+
+1. Con la edición 2025 todavía en la raíz, correr:
+
+   ```bash
+   python3 scripts/archivar-edicion.py 2025
+   ```
+
+   Crea la carpeta `2025/` con copias estáticas de las páginas y solo los archivos que usan, y revisa que no haya enlaces rotos. No toca las direcciones permanentes ni los archivos anteriores, y no sobrescribe una carpeta que ya exista.
+2. Revisar el archivo en local: `bundle exec jekyll serve` y abrir <http://localhost:4000/2025/>.
+3. Agregar la edición archivada al menú (`_includes/menu.html`), junto a "Sitio 2023", como dirección permanente: `href="/2025/"`.
+4. Reemplazar el contenido de la raíz por la edición nueva:
+   - los textos de las páginas y de `english.html`
+   - `title`, `description` y `subdescription` en `_config.yml`
+   - el banner (`images/` y la regla `#banner` en `main.css`)
+   - la imagen para compartir
+   - el año del pie (`_includes/footer.html`)
+   - el anuncio: apagarlo o cambiarlo
+5. Revisar los enlaces (`python3 scripts/revisar-enlaces.py _site`) y hacer commit.
+
+A partir de ahí, `2025/` es una dirección permanente y no se edita.
 
 ## Ver el sitio en local
 
@@ -84,11 +152,11 @@ bundle exec jekyll serve --livereload
 
 El sitio queda en <http://localhost:4000> y se recarga al guardar. Los cambios en `_config.yml` requieren reiniciar el servidor. Las carpetas `_site/`, `vendor/bundle/` y `.jekyll-cache/` se generan solas y no se suben al repositorio.
 
+Si `jekyll serve` se corta con el error `iNotify max watches exceeded` (el sistema se quedó sin vigilancias de archivos, algo común con VS Code abierto), usar `bundle exec jekyll serve --force_polling`: revisa los cambios cada un rato en lugar de vigilar las carpetas.
+
 ## La edición 2023
 
-`2023/` es una copia del sitio de la primera edición, servida en `/2023/`. Casi todas sus páginas son HTML independiente, con estilos (`2023/assets/`) e imágenes (`2023/images/`) propios; solo la portada (`2023/index.md`) usa un layout de la raíz (`_layouts/2023.html`) y el logo de `images/logo/`. No requiere mantenimiento más allá de corregir enlaces rotos.
-
-Jekyll ignora todo lo que empieza con `_` dentro de `2023/` (`_config.yml`, `_layouts/`, `_includes/`, `_sass/`): son restos de la copia y no tienen efecto.
+`2023/` es el archivo de la primera edición, servido en `/2023/`. Son páginas HTML estáticas con sus propios estilos (`2023/assets/`), scripts e imágenes (`2023/images/`). De la raíz solo usan el ícono del sitio (`favicon.png`) y las direcciones permanentes (`/circulares/`, `/templates/`). No requieren mantenimiento.
 
 ## Créditos y licencias
 
