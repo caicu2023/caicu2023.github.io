@@ -77,3 +77,5 @@ title: Inscripción
     Las propuestas serán recibidas en <a href="mailto: contacto+audiovisuales@caicu.uy">contacto+audiovisuales@caicu.uy</a> hasta el 31 de julio. Agradecemos incluir en el correo electrónico: título y resumen del audiovisual, autoría, duración y requerimientos materiales o técnicos.
    </p>
  </div>
+
+</section>

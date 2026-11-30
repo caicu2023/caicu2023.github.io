@@ -1,27 +1,32 @@
 <!DOCTYPE html>
-
 <!--
 	Alpha by HTML5 UP
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<link rel="shortcut icon" type="image/png" href="/favicon.png">
+<!-- Layout de la portada: banner arriba, contenido, suscripción y pie -->
 <html>
-
-    {% include head.html %}
-
+{% include head.html %}
 <body class="landing">
 
-    {% include anuncio.html %}
+	{% include anuncio.html %}
 
-    {% include header.html %}
-    
-    {{ content }}
-    
-    {% include cta.html %}
-    {% include footer.html %}
+	<div id="page-wrapper">
 
+		{% include header.html clase="alt" %}
+
+		<!-- Banner: la imagen está en el CSS (#banner) -->
+		<section id="banner"></section>
+
+		<div class="box landing">
+			{{ content }}
+
+			{% include cta.html %}
+			{% include footer.html %}
+		</div>
+
+		{% include scripts.html %}
+	</div>
 
 </body>
-
 </html>

@@ -3267,12 +3267,12 @@ body.landing #page-wrapper {
 /* Banner */
 
 #banner {
-	background-attachment: scroll, fixed;
+	background-attachment: fixed;
 	background-color: var(--rojo_caicu);
-	background-image: url("images/"), url("/images/banner_caicu_2025.png");
-	background-position: top left, center center;
-	background-repeat: repeat, no-repeat;
-	background-size: auto, cover;
+	background-image: url("../../images/banner_caicu_2025.png");
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: cover;
 	color: var(--blanco_caicu);
 	padding: 20em 0 38em 0;
 	/* min-height: 100%; */
@@ -4150,7 +4150,7 @@ body.landing #main {
 	}
 }
 
-#header_apoyan {
+header.major h2.header_apoyan {
 	margin: 1em 0 -1em 0;
 }
 
@@ -4337,7 +4337,7 @@ body.landing #main {
 
 /* english banner */
 #banner.englishBanner {
-	background-image: url("images/"), url("/images/banner_caicu_2025.png");
+	background-image: url("../../images/banner_caicu_2025.png");
 }
 
 

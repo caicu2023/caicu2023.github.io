@@ -27,7 +27,7 @@
 <div class="anuncio" id="anuncio" data-clave="caicu2027-anuncio-visto" hidden>
 	<div class="anuncio__fondo" data-cerrar></div>
 	<div class="anuncio__caja" role="dialog" aria-modal="true" aria-labelledby="anuncio-titulo" aria-describedby="anuncio-fecha" tabindex="-1">
-		<img class="anuncio__foto" src="/images/anuncio_caicu_2027.jpg" width="900" height="900" alt="{{ t_alt }}">
+		<img class="anuncio__foto" src="{{ '/images/anuncio_caicu_2027.jpg' | relative_url }}" width="900" height="900" alt="{{ t_alt }}">
 		<div class="anuncio__texto">
 			<p class="anuncio__antetitulo">{{ t_antetitulo }}</p>
 			<p class="anuncio__titulo" id="anuncio-titulo">{{ t_titulo }}</p>
