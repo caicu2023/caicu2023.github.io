@@ -53,7 +53,7 @@ title: Inicio
     </div>
     <div class="6u 12u(mobile)">
  <div class="map-container">
-<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13087.238682627953!2d-56.1730513!3d-34.9112256!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f81227ade5dff%3A0x10fb4aa92a0f545b!2sFacultad%20de%20Información%20y%20Comunicación%20%7C%20FIC-UDELAR!5e0!3m2!1ses!2suy!4v1732390902117!5m2!1ses!2suy" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<iframe title="Mapa: Facultad de Información y Comunicación, San Salvador 1944, Montevideo" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13087.238682627953!2d-56.1730513!3d-34.9112256!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f81227ade5dff%3A0x10fb4aa92a0f545b!2sFacultad%20de%20Información%20y%20Comunicación%20%7C%20FIC-UDELAR!5e0!3m2!1ses!2suy!4v1732390902117!5m2!1ses!2suy" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div>
 </div>
   </div>
@@ -88,8 +88,8 @@ title: Inicio
 <section class="box special">
  <header class="major">
   <h2 class="header_apoyan"> Organiza</h2>
-   <img class="logo_apoyos" src="{{ '/images/apoyos/logos_organizan.png' | relative_url }}" alt="Logos de Organizadores del CAICU">
+   <img class="logo_apoyos" src="{{ '/images/apoyos/logos_organizan_web.png' | relative_url }}" alt="Logos de Organizadores del CAICU">
   <h2 class="header_apoyan"> Apoyan</h2>
-   <img class="logo_apoyos" src="{{ '/images/apoyos/logos_apoyos.png' | relative_url }}" alt="Logos de Apoyos al CAICU">
+   <img class="logo_apoyos" src="{{ '/images/apoyos/logos_apoyos_web.png' | relative_url }}" alt="Logos de Apoyos al CAICU">
  </header>
 </section>

@@ -3,11 +3,21 @@
 permalink: /english.html
 ---
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>CAICU 2025 | 2nd Interdisciplinary Academic Conference on Uruguayan Carnival</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Search engines and link previews -->
+    <meta name="description" content="2nd Interdisciplinary Academic Conference on Uruguayan Carnival. October 6-11, 2025 - Montevideo, Uruguay">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CAICU">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="CAICU 2025 | 2nd Interdisciplinary Academic Conference on Uruguayan Carnival">
+    <meta property="og:description" content="2nd Interdisciplinary Academic Conference on Uruguayan Carnival. October 6-11, 2025 - Montevideo, Uruguay">
+    <meta property="og:url" content="{{ '/english.html' | absolute_url }}">
+    <meta property="og:image" content="{{ '/images/compartir_caicu_2025.png' | absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="shortcut icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
     <link rel="stylesheet" href="{{ '/assets/css/caicu.css' | relative_url }}" />
@@ -129,9 +139,9 @@ permalink: /english.html
 <section class="box special">
 	<header class="major">
 		<h2 class="header_apoyan"> Organising Institutions</h2>
-			<img class="logo_apoyos" src="{{ '/images/apoyos/logos_organizan.png' | relative_url }}" alt="Logos de Organizadores del CAICU" /> 
+			<img class="logo_apoyos" src="{{ '/images/apoyos/logos_organizan_web.png' | relative_url }}" alt="Logos de Organizadores del CAICU" /> 
 		<h2 class="header_apoyan"> Partners</h2>
-			<img class="logo_apoyos" src="{{ '/images/apoyos/logos_apoyos.png' | relative_url }}" alt="Logos de Apoyos al CAICU" /> 
+			<img class="logo_apoyos" src="{{ '/images/apoyos/logos_apoyos_web.png' | relative_url }}" alt="Logos de Apoyos al CAICU" /> 
 	</header>
 </section>
 
@@ -139,8 +149,7 @@ permalink: /english.html
     <!-- CTA -->
 <section id="cta">
 	<!-- email de contacto -->
-	<h3>For general inquiries please contact us at <a href="mailto:
-		contacto@caicu.uy">contacto@caicu.uy</a></h3>
+	<h3>For general inquiries please contact us at <a href="mailto:{{ site.email }}">contacto@caicu.uy</a></h3>
 
 
 	<ul class="icons">
