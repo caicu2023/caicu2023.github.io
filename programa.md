@@ -9,8 +9,8 @@ description: 2do Congreso Académico Interdisciplinario sobre Carnaval Uruguayo
 
   <div id="grilla" class="box">
     <h3>Grilla</h3>
-    <p>El programa del CAICU 2025 se desarrollará a lo largo de cinco días, del <b>lunes 6 al sábado 11 de octubre</b>. Las actividades incluyen conferencias magistrales, mesas de ponencias, proyecciones audiovisuales, presentaciones de libros, encuentros y debates que abordan las múltiples dimensiones del carnaval uruguayo.<br><br>
-    <a href="https://forms.gle/bd8jpB81qFNTCu8A8">¡Inscribite para asistir al CAICU!</a></p>
+    <p>El programa del CAICU 2025 se desarrolló a lo largo de seis días, del <b>lunes 6 al sábado 11 de octubre</b>. Las actividades incluyeron conferencias magistrales, mesas de ponencias, proyecciones audiovisuales, presentaciones de libros, encuentros y debates que abordan las múltiples dimensiones del carnaval uruguayo. Las grabaciones de la apertura, las conferencias, las mesas de debate y las mesas de ponencias están disponibles en <a href="https://www.youtube.com/playlist?list=PLUHtQpmK1ygbG3XzZmYUlejMTxeUGIyQN" target="_blank" rel="noopener noreferrer">nuestro canal de YouTube</a>.<br><br>
+    <span class="enlace-cerrado">¡Inscribite para asistir al CAICU!</span> <span class="etiqueta-cerrado">Inscripciones cerradas</span></p>
     <p> Puede acceder al programa completo en PDF <a href="/circulares/Programa_CAICU_2025.pdf" target="_blank" rel="noopener noreferrer">aquí</a>.</p>
     <div class="dia-block">
       <table class="programa-table">
@@ -319,7 +319,7 @@ description: 2do Congreso Académico Interdisciplinario sobre Carnaval Uruguayo
         <tbody>
           <tr>
             <td colspan="2" class="tema-header">Talleres<br><span style="font-weight: normal;">
-            Link para inscripciones: <a href="https://forms.gle/8HXJNnHsjkCPF2cL6">https://forms.gle/8HXJNnHsjkCPF2cL6</a>
+            Link para inscripciones: <span class="enlace-cerrado">https://forms.gle/8HXJNnHsjkCPF2cL6</span> <span class="etiqueta-cerrado">Inscripciones cerradas</span>
             </span></td>
           </tr>
           <tr>
@@ -431,5 +431,5 @@ description: 2do Congreso Académico Interdisciplinario sobre Carnaval Uruguayo
     <p><b>Sede:</b> Facultad de Información y Comunicación, Universidad de la República<br>
     San Salvador 1944, Montevideo</p>
     <p>Las actividades del congreso serán de acceso libre y gratuito. Se otorgarán certificados de asistencia y participación.</p>
-    <p>Link para inscripciones: <a href="https://forms.gle/LH3d3GARbwestmnT8">https://forms.gle/LH3d3GARbwestmnT8</a></p>
+    <p>Link para inscripciones: <span class="enlace-cerrado">https://forms.gle/LH3d3GARbwestmnT8</span> <span class="etiqueta-cerrado">Inscripciones cerradas</span></p>
   </div>

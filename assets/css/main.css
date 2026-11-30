@@ -4403,3 +4403,26 @@ body.landing #main {
 	height: 20px;
 	background-color: transparent;
 }
+
+/* Formularios que ya cerraron: el texto queda en gris, sin enlace, con una etiqueta al lado */
+.enlace-cerrado {
+	border-bottom: dotted 1px #c9c4bb;
+	color: #9b958c;
+	cursor: not-allowed;
+}
+
+.etiqueta-cerrado {
+	background: #e9e4da;
+	border-radius: 4px;
+	color: #5f5a52;
+	display: inline-block;
+	font-size: 0.7em;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	line-height: 1.7;
+	margin-left: 0.4em;
+	padding: 0 0.6em;
+	text-transform: uppercase;
+	vertical-align: middle;
+	white-space: nowrap;
+}

@@ -17,7 +17,7 @@ No hay un workflow propio en `.github/`, así que GitHub Pages construye con su 
 ### Páginas
 
 | Archivo | Contenido | URL |
-|---|---|---|
+| --- | --- | --- |
 | `index.md` | Portada: aviso destacado, presentación, fechas, sede y mapa, logos | `/` |
 | `sobre-el-congreso.md` | Presentación, comités, circulares | `/sobre-el-congreso/` |
 | `inscripcion.md` | Asistir, presentar trabajos, propuestas artísticas y audiovisuales | `/inscripcion/` |
@@ -32,7 +32,7 @@ No hay un workflow propio en `.github/`, así que GitHub Pages construye con su 
 ### Plantillas compartidas
 
 | Archivo | Contenido |
-|---|---|
+| --- | --- |
 | `_config.yml` | Título, descripción, URL y correo del sitio |
 | `_layouts/default.html` | Portada con banner (lo usa `index.md`) |
 | `_layouts/page.html` | Páginas internas (lo usan las demás páginas `.md`) |
@@ -62,6 +62,8 @@ Algunas páginas suman estilos propios en un bloque `<style>` (por ejemplo, el c
 **Actualizar el programa.** Editar `programa.md`. Cada día es un `<div class="dia-block">` con una tabla; cada actividad es una fila con una celda `hora-cell` (hora) y una `actividad-cell` (descripción), y las filas `tema-header` marcan el eje temático. Reemplazar también el PDF `circulares/Programa_CAICU_AAAA.pdf`.
 
 **Cambiar los logos de apoyos.** Reemplazar `images/apoyos/logos_organizan.png` o `images/apoyos/logos_apoyos.png` con el mismo nombre. Exportar a 2000 px de ancho como máximo: son imágenes para pantalla, no para imprenta.
+
+**Cerrar un formulario.** Cuando cierra una inscripción o convocatoria, reemplazar el enlace `<a href="…">texto</a>` por `<span class="enlace-cerrado">texto</span>` y agregar al lado `<span class="etiqueta-cerrado">Inscripciones cerradas</span>` (o el texto que corresponda). El texto queda en gris y deja de ser un enlace.
 
 **Agregar un ítem al menú.** Editar `_includes/menu.html`. No afecta a `english.html` ni a las páginas de `2023/`, que tienen su propio menú.
 

@@ -8,9 +8,11 @@ title: Inicio
 
 <section class="box special" id="col_angosta">
 <header class="major">
- <h2>¡Inscripciones abiertas!</h2>
- <p><a href="https://forms.gle/bd8jpB81qFNTCu8A8">Inscribite al CAICU 2025</a> para asegurar tu lugar en el congreso. Es abierto y gratuito. Grilla completa <a href="/programa/">disponible aquí</a>.</p>
- <p> Puede descargar el programa completo en PDF <a href="/circulares/Programa_CAICU_2025.pdf" target="_blank" rel="noopener noreferrer">aquí</a>.</p>
+ <h2>¡Gracias por participar del CAICU 2025!</h2>
+ <p>El 2do Congreso Académico Interdisciplinario sobre Carnaval Uruguayo se realizó del 6 al 11 de octubre de 2025 en la Facultad de Información y Comunicación de la Udelar.
+ <br />
+ <br />
+ Las grabaciones de la apertura, las conferencias, las mesas de debate y las mesas de ponencias están disponibles en <a href="https://www.youtube.com/playlist?list=PLUHtQpmK1ygbG3XzZmYUlejMTxeUGIyQN" target="_blank" rel="noopener noreferrer">nuestro canal de YouTube</a>. La <a href="/programa/">grilla</a> y el <a href="/circulares/Programa_CAICU_2025.pdf" target="_blank" rel="noopener noreferrer">programa completo en PDF</a> siguen disponibles.</p>
 </header>
  <header class="major">
   <h2>Entender la fiesta</h2>

@@ -24,8 +24,9 @@ title: Inscripción
   <br>
   <br>
   <b>
-  Para inscribirse al congreso, complete el siguiente formulario: <a href="https://forms.gle/XhpRS68ZSUsZFwaUA">https://forms.gle/XhpRS68ZSUsZFwaUA</a>.
+  Para inscribirse al congreso, complete el siguiente formulario: <span class="enlace-cerrado">https://forms.gle/XhpRS68ZSUsZFwaUA</span>
   </b>
+  <span class="etiqueta-cerrado">Inscripciones cerradas</span>
   </p>
  </div>
  <div class="box">
@@ -54,7 +55,7 @@ title: Inscripción
     <br>
     <br>
     <center>
-     <b>Enlace para enviar artículos: <a target="_blank" rel="noopener noreferrer" href="https://form.jotform.com/250463425133348" >click aquí</a></b>
+     <b>Enlace para enviar artículos: <span class="enlace-cerrado">click aquí</span></b> <span class="etiqueta-cerrado">Convocatoria cerrada</span>
     </center>
    </p>
    <h4>Propuestas de talleres</h4>
