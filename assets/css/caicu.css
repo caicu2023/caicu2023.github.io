@@ -592,3 +592,15 @@ html.proxima-edicion-abierta {
 		animation: none;
 	}
 }
+
+/* Banner de la portada y de la página en inglés: en pantallas apaisadas ocupa exactamente
+   la pantalla al entrar (svh = alto visible en celulares, con la barra del navegador).
+   En pantallas verticales o casi cuadradas queda como estaba: llenarlas con la imagen
+   (que es apaisada, 16:9) recortaría el logo y los textos. */
+@media screen and (min-aspect-ratio: 4/3) {
+	#banner {
+		height: 100vh;
+		height: 100svh;
+		padding: 0;
+	}
+}

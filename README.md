@@ -67,6 +67,7 @@ Estas direcciones se compartieron en correos, PDF y redes, y las páginas archiv
 - **`assets/css/caicu.css`**: todos los estilos propios del CAICU (paleta de colores en `:root`, tablas del programa, enlaces cerrados, ventana de la próxima edición). **Los cambios de estilo van acá.**
 - `assets/css/main.css`: la plantilla Alpha. Tiene algunos ajustes viejos del CAICU (colores con las variables de `caicu.css`, la imagen del banner en `#banner`), pero no se le suman cambios nuevos.
 - Los nombres de las variables de color (`--azul_caicu`, `--verde_caicu`...) vienen de la paleta de 2023; hoy todos son tonos de bordó.
+- El banner de la portada (y de la página en inglés) ocupa exactamente la pantalla en pantallas apaisadas (regla al final de `caicu.css`; en 2023, al final de `2023/assets/css/main.css`). La imagen es apaisada (16:9, 4000 px) y se recorta según la forma de cada pantalla: al diseñar un banner nuevo, el logo y los textos tienen que quedar dentro del 75 % central de la imagen, a lo ancho y a lo alto.
 - La tipografía Montserrat se carga de dos fuentes al principio de `main.css` y las dos hacen falta: sacar cualquiera cambia el ancho del texto (el comentario ahí explica por qué).
 - Algunas páginas suman estilos propios en un bloque `<style>` (por ejemplo, el color de la cabecera en `sobre-el-congreso.md` e `inscripcion.md`).
 
