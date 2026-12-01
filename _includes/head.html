@@ -15,8 +15,9 @@
 		<meta property="og:image" content="{{ '/images/compartir_caicu_2025.png' | absolute_url }}">
 		<meta name="twitter:card" content="summary_large_image">
 		<link rel="shortcut icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
-		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
-		<link rel="stylesheet" href="{{ '/assets/css/caicu.css' | relative_url }}" />
+		<!-- ?v= cambia en cada publicación: así ningún navegador mezcla HTML nuevo con estilos viejos guardados -->
+		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+		<link rel="stylesheet" href="{{ '/assets/css/caicu.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 
 		<!-- mailchimp connection -->
 		<script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/3d3fbd188499d9bec7a7d6fea/f0e2e88946eabe634246e6b1a.js");</script>

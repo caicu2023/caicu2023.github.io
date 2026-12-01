@@ -1,0 +1,109 @@
+{% comment %}
+  Ventana emergente que presenta la próxima edición (CAICU 2027).
+  Se muestra en la portada y en la página en inglés, una sola vez por visitante:
+  al cerrarla queda guardado en el navegador (localStorage, clave en data-clave).
+
+  Uso:      {% include proxima-edicion.html %}  o  {% include proxima-edicion.html idioma="en" %}
+  Apagarla: mostrar_proxima_edicion: false en _config.yml
+  Para otro aviso, cambiar también data-clave, así lo ven quienes cerraron el anterior.
+  Estilos: bloque "Ventana de la próxima edición" al final de assets/css/caicu.css.
+
+  Los nombres evitan la palabra "anuncio" (en español, "publicidad"): los bloqueadores de
+  anuncios pueden ocultar elementos con ese nombre. Por la misma razón, el script solo traba
+  el desplazamiento de la página mientras la ventana se ve de verdad, y lo libera si algo
+  (una extensión del navegador, por ejemplo) la oculta.
+{% endcomment %}
+{% if site.mostrar_proxima_edicion %}
+{% if include.idioma == "en" %}
+  {% assign t_antetitulo = "Next edition" %}
+  {% assign t_titulo = "3rd Interdisciplinary Academic Conference on Uruguayan Carnival" %}
+  {% assign t_fecha = "October 18-22,&nbsp;2027" %}
+  {% assign t_boton = "Join the mailing list" %}
+  {% assign t_cerrar = "Close" %}
+  {% assign t_alt = "Chalkboard on a cobblestone street with the CAICU logo and the dates 18/10 to 22/10, 2027" %}
+{% else %}
+  {% assign t_antetitulo = "Próxima edición" %}
+  {% assign t_titulo = "3er Congreso Académico Interdisciplinario sobre Carnaval Uruguayo" %}
+  {% assign t_fecha = "18 al 22 de octubre de&nbsp;2027" %}
+  {% assign t_boton = "Recibir novedades" %}
+  {% assign t_cerrar = "Cerrar" %}
+  {% assign t_alt = "Pizarrón en una calle empedrada con el logo del CAICU y las fechas del 18/10 al 22/10 de 2027" %}
+{% endif %}
+<div class="proxima-edicion" id="proxima-edicion" data-clave="caicu2027-proxima-edicion-vista" hidden>
+	<div class="proxima-edicion__fondo" data-cerrar></div>
+	<div class="proxima-edicion__caja" role="dialog" aria-modal="true" aria-labelledby="proxima-edicion-titulo" aria-describedby="proxima-edicion-fecha" tabindex="-1">
+		<img class="proxima-edicion__foto" src="{{ '/images/proxima_edicion_2027.jpg' | relative_url }}" width="900" height="900" alt="{{ t_alt }}">
+		<div class="proxima-edicion__texto">
+			<p class="proxima-edicion__antetitulo">{{ t_antetitulo }}</p>
+			<p class="proxima-edicion__titulo" id="proxima-edicion-titulo">{{ t_titulo }}</p>
+			<p class="proxima-edicion__fecha" id="proxima-edicion-fecha"><span>{{ t_fecha }}</span></p>
+			<a class="proxima-edicion__boton" href="https://caicu.us21.list-manage.com/subscribe?u=3d3fbd188499d9bec7a7d6fea&amp;id=c812a08d9b" target="_blank" rel="noopener noreferrer" data-cerrar>{{ t_boton }}</a>
+		</div>
+		<button type="button" class="proxima-edicion__cerrar" data-cerrar aria-label="{{ t_cerrar }}">&times;</button>
+	</div>
+</div>
+<script>
+	(function () {
+		var ventana = document.getElementById('proxima-edicion');
+		if (!ventana) return;
+		var clave = ventana.getAttribute('data-clave');
+		try { if (localStorage.getItem(clave)) return; } catch (e) {}
+
+		var caja = ventana.querySelector('.proxima-edicion__caja');
+		var raiz = document.documentElement;
+		var TRABADA = 'proxima-edicion-abierta';
+		var observador = null, vigilancia = null;
+
+		// ¿Se ve de verdad? Una extensión puede ocultarla con display:none o visibility:hidden
+		function visible() {
+			return caja.getClientRects().length > 0 && getComputedStyle(caja).visibility !== 'hidden';
+		}
+
+		// Devuelve la página a la normalidad (desplazamiento y teclado)
+		function soltar() {
+			raiz.classList.remove(TRABADA);
+			document.removeEventListener('keydown', teclado);
+			if (observador) observador.disconnect();
+			if (vigilancia) clearInterval(vigilancia);
+		}
+
+		function cerrar() {
+			ventana.hidden = true;
+			soltar();
+			try { localStorage.setItem(clave, '1'); } catch (e) {}
+		}
+
+		// Esc cierra; Tab no sale de la ventana mientras está abierta
+		function teclado(e) {
+			if (!visible()) { soltar(); return; }
+			if (e.key === 'Escape' || e.key === 'Esc') { cerrar(); return; }
+			if (e.key !== 'Tab') return;
+			var focos = caja.querySelectorAll('a[href], button');
+			var primero = focos[0], ultimo = focos[focos.length - 1];
+			var actual = document.activeElement;
+			if (!caja.contains(actual)) { e.preventDefault(); primero.focus(); }
+			else if (e.shiftKey && (actual === primero || actual === caja)) { e.preventDefault(); ultimo.focus(); }
+			else if (!e.shiftKey && actual === ultimo) { e.preventDefault(); primero.focus(); }
+		}
+
+		var cierres = ventana.querySelectorAll('[data-cerrar]');
+		for (var i = 0; i < cierres.length; i++) cierres[i].addEventListener('click', cerrar);
+
+		ventana.hidden = false;
+		if (!visible()) return; // la ocultó una extensión: no trabar nada
+
+		raiz.classList.add(TRABADA);
+		document.addEventListener('keydown', teclado);
+		caja.focus();
+
+		// Si algo la oculta después (un bloqueador que actúa tarde), soltar la página:
+		// enseguida si la saca de pantalla, y en menos de un segundo en cualquier otro caso
+		function revisar() { if (!ventana.hidden && !visible()) soltar(); }
+		if ('ResizeObserver' in window) {
+			observador = new ResizeObserver(revisar);
+			observador.observe(caja);
+		}
+		vigilancia = setInterval(revisar, 1000);
+	})();
+</script>
+{% endif %}

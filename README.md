@@ -34,7 +34,7 @@ El `Gemfile` usa la gema `github-pages`, la misma versión de Jekyll y de plugin
 | `sobre-el-congreso.md` | Presentación, comités, circulares | `/sobre-el-congreso/` |
 | `inscripcion.md` | Asistir, presentar trabajos, propuestas artísticas y audiovisuales | `/inscripcion/` |
 | `programa.md` | Grilla del programa (una tabla HTML por día) | `/programa/` |
-| `english.html` | Página en inglés. Tiene su propio HTML (no usa los layouts), pero usa el anuncio y los datos de `_config.yml` | `/english.html` |
+| `english.html` | Página en inglés. Tiene su propio HTML (no usa los layouts), pero usa la ventana de la próxima edición y los datos de `_config.yml` | `/english.html` |
 
 ### Direcciones permanentes
 
@@ -51,7 +51,7 @@ Estas direcciones se compartieron en correos, PDF y redes, y las páginas archiv
 
 | Archivo | Contenido |
 | --- | --- |
-| `_config.yml` | Título y descripción de la edición, correo, redes, anuncio sí o no, archivos que no se publican |
+| `_config.yml` | Título y descripción de la edición, correo, redes, ventana de la próxima edición sí o no, archivos que no se publican |
 | `_layouts/default.html` | Portada: banner, contenido, suscripción y pie (lo usa `index.md`) |
 | `_layouts/page.html` | Páginas internas (lo usan las demás páginas `.md`) |
 | `_includes/head.html` | `<head>`: título, datos para buscadores y para la vista previa al compartir, estilos, Mailchimp |
@@ -60,11 +60,11 @@ Estas direcciones se compartieron en correos, PDF y redes, y las páginas archiv
 | `_includes/cta.html` | Suscripción a Mailchimp, correo de contacto y redes (solo en la portada) |
 | `_includes/footer.html` | Créditos |
 | `_includes/scripts.html` | Scripts de la plantilla (menú desplegable y menú móvil) |
-| `_includes/anuncio.html` | Ventana emergente que anuncia la próxima edición (portada y página en inglés) |
+| `_includes/proxima-edicion.html` | Ventana emergente que presenta la próxima edición (portada y página en inglés) |
 
 ### Estilos
 
-- **`assets/css/caicu.css`**: todos los estilos propios del CAICU (paleta de colores en `:root`, tablas del programa, enlaces cerrados, anuncio). **Los cambios de estilo van acá.**
+- **`assets/css/caicu.css`**: todos los estilos propios del CAICU (paleta de colores en `:root`, tablas del programa, enlaces cerrados, ventana de la próxima edición). **Los cambios de estilo van acá.**
 - `assets/css/main.css`: la plantilla Alpha. Tiene algunos ajustes viejos del CAICU (colores con las variables de `caicu.css`, la imagen del banner en `#banner`), pero no se le suman cambios nuevos.
 - Los nombres de las variables de color (`--azul_caicu`, `--verde_caicu`...) vienen de la paleta de 2023; hoy todos son tonos de bordó.
 - La tipografía Montserrat se carga de dos fuentes al principio de `main.css` y las dos hacen falta: sacar cualquiera cambia el ancho del texto (el comentario ahí explica por qué).
@@ -110,9 +110,11 @@ Para que la edición se pueda archivar sin romper nada, los enlaces siguen tres 
 
 **Cerrar un formulario.** Cuando cierra una inscripción o convocatoria, reemplazar el enlace `<a href="…">texto</a>` por `<span class="enlace-cerrado">texto</span>` y agregar al lado `<span class="etiqueta-cerrado">Inscripciones cerradas</span>` (o el texto que corresponda). El texto queda en gris y deja de ser un enlace.
 
-**Anuncio de la próxima edición.** La ventana emergente de la portada y de `english.html` está en `_includes/anuncio.html`, con los textos en español y en inglés; la foto es `images/anuncio_caicu_2027.jpg` y los estilos están al final de `assets/css/caicu.css`. Aparece una sola vez por visitante: al cerrarla, el navegador lo recuerda. Para apagarla, poner `mostrar_anuncio: false` en `_config.yml`. Para anunciar otra cosa, cambiar los textos y también el valor de `data-clave`, así la ven quienes cerraron la anterior.
+**Ventana de la próxima edición.** La ventana emergente de la portada y de `english.html` está en `_includes/proxima-edicion.html`, con los textos en español y en inglés; la foto es `images/proxima_edicion_2027.jpg` y los estilos están al final de `assets/css/caicu.css`. Aparece una sola vez por visitante: al cerrarla, el navegador lo recuerda. Para apagarla, poner `mostrar_proxima_edicion: false` en `_config.yml`. Para presentar otra cosa, cambiar los textos y también el valor de `data-clave`, así la ven quienes cerraron la anterior.
 
-Los verdes y grises del anuncio (variables `--anuncio_*` en `caicu.css`) son una **paleta provisoria**, armada a partir de una sola foto (el pizarrón con las fechas de 2027) solo para este anuncio. No son la paleta del CAICU ni la de la edición 2027: cuando exista la identidad gráfica de la edición, hay que reemplazarlos por los colores oficiales.
+En el código de la ventana no se usa la palabra "anuncio": en español quiere decir "publicidad", y los bloqueadores de anuncios ocultan elementos con ese nombre. Además, el script solo traba el desplazamiento de la página mientras la ventana se ve de verdad: si una extensión la oculta, la página sigue funcionando.
+
+Los verdes y grises de la ventana (variables `--proxima_*` en `caicu.css`) son una **paleta provisoria**, armada a partir de una sola foto (el pizarrón con las fechas de 2027) solo para esta ventana. No son la paleta del CAICU ni la de la edición 2027: cuando exista la identidad gráfica de la edición, hay que reemplazarlos por los colores oficiales.
 
 **Agregar un ítem al menú.** Editar `_includes/menu.html`, siguiendo las reglas de [Enlaces internos](#enlaces-internos). No afecta a `english.html` ni a las páginas archivadas, que tienen su propio menú.
 
@@ -135,7 +137,7 @@ Se hace una vez por edición, cuando la nueva está lista para salir. Por ejempl
    - el banner (`images/` y la regla `#banner` en `main.css`)
    - la imagen para compartir
    - el año del pie (`_includes/footer.html`)
-   - el anuncio: apagarlo o cambiarlo
+   - la ventana de la próxima edición: apagarla o cambiarla
 5. Revisar los enlaces (`python3 scripts/revisar-enlaces.py _site`) y hacer commit.
 
 A partir de ahí, `2025/` es una dirección permanente y no se edita.

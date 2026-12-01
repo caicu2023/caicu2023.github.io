@@ -7,8 +7,8 @@ description: 2do Congreso Académico Interdisciplinario sobre Carnaval Uruguayo
 subdescription: 6 al 11 de octubre de 2025 - Montevideo, Uruguay
 email: contacto@caicu.uy
 
-# Ventana emergente que anuncia la próxima edición (_includes/anuncio.html)
-mostrar_anuncio: true
+# Ventana emergente que presenta la próxima edición (_includes/proxima-edicion.html)
+mostrar_proxima_edicion: true
 
 # Redes sociales (usuarios), usadas en _includes/cta.html y english.html
 redes:

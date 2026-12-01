@@ -72,7 +72,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix='archivo-caicu-')
     try:
         config = os.path.join(tmp, 'archivo.yml')
-        open(config, 'w').write(f'baseurl: "{base}"\nmostrar_anuncio: false\n')
+        open(config, 'w').write(f'baseurl: "{base}"\nmostrar_proxima_edicion: false\n')
         sitio = os.path.join(tmp, 'sitio')
         print(f'1. Construyendo la edición vigente con base {base}/ ...')
         construir(sitio, config)
